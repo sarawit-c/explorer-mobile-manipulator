@@ -1,0 +1,17 @@
+{
+ "seed": 8,
+ "mission_said": "DONE 707 s, 256 m, 0.16 m from home",
+ "container_in_tray": true,
+ "container_in_base": [
+  -0.188,
+  -0.023,
+  0.248
+ ],
+ "home_error_true_m": 0.12,
+ "max_tilt_deg": 6.8,
+ "closest_gap_m": 0.529,
+ "closest_to": "wooden_crate_2",
+ "loc_rms_m": 0.036,
+ "loc_max_m": 0.293,
+ "success": true
+}

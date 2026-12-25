@@ -1,0 +1,176 @@
+{
+ "success": true,
+ "home": [
+  -20.001222223996546,
+  -18.02259901551048
+ ],
+ "found_at_s": 672.5,
+ "collected": true,
+ "pick_attempts": 1,
+ "collected_at_s": 736.8,
+ "home_error_estimated": 0.092,
+ "distance_m": 232.4,
+ "duration_s": 851.8,
+ "log": [
+  {
+   "t": 0.0,
+   "state": "START",
+   "note": "home = (-20.00, -18.02)"
+  },
+  {
+   "t": 4.1,
+   "state": "EXPLORE",
+   "note": "view (-19.6, -19.0), 13 m2 new"
+  },
+  {
+   "t": 12.0,
+   "state": "EXPLORE",
+   "note": "view (-11.2, -18.2), 33 m2 new"
+  },
+  {
+   "t": 35.5,
+   "state": "EXPLORE",
+   "note": "view (-11.6, -6.2), 49 m2 new"
+  },
+  {
+   "t": 64.2,
+   "state": "EXPLORE",
+   "note": "view (-11.6, 4.6), 42 m2 new"
+  },
+  {
+   "t": 93.4,
+   "state": "EXPLORE",
+   "note": "view (-10.8, 15.8), 44 m2 new"
+  },
+  {
+   "t": 134.9,
+   "state": "EXPLORE",
+   "note": "view (-2.0, 15.4), 32 m2 new"
+  },
+  {
+   "t": 162.1,
+   "state": "EXPLORE",
+   "note": "view (-2.0, 5.0), 43 m2 new"
+  },
+  {
+   "t": 187.2,
+   "state": "EXPLORE",
+   "note": "view (8.4, 6.2), 44 m2 new"
+  },
+  {
+   "t": 217.6,
+   "state": "EXPLORE",
+   "note": "view (16.0, -2.2), 46 m2 new"
+  },
+  {
+   "t": 243.6,
+   "state": "EXPLORE",
+   "note": "view (15.2, -10.6), 32 m2 new"
+  },
+  {
+   "t": 262.2,
+   "state": "EXPLORE",
+   "note": "view (6.0, -11.8), 38 m2 new"
+  },
+  {
+   "t": 290.6,
+   "state": "EXPLORE",
+   "note": "view (-0.8, -6.6), 33 m2 new"
+  },
+  {
+   "t": 315.8,
+   "state": "EXPLORE",
+   "note": "view (-4.0, -13.8), 29 m2 new"
+  },
+  {
+   "t": 340.5,
+   "state": "EXPLORE",
+   "note": "view (3.6, -18.6), 34 m2 new"
+  },
+  {
+   "t": 361.5,
+   "state": "EXPLORE",
+   "note": "view (15.6, -16.2), 43 m2 new"
+  },
+  {
+   "t": 395.1,
+   "state": "EXPLORE",
+   "note": "view (18.0, -16.6), 9 m2 new"
+  },
+  {
+   "t": 404.0,
+   "state": "EXPLORE",
+   "note": "view (20.8, -11.8), 13 m2 new"
+  },
+  {
+   "t": 647.0,
+   "state": "EXPLORE",
+   "note": "view (19.6, 6.2), 54 m2 new"
+  },
+  {
+   "t": 672.5,
+   "state": "FOUND",
+   "note": "sample_container at (19.36, 2.41)"
+  },
+  {
+   "t": 672.5,
+   "state": "APPROACH",
+   "note": "object at (19.36, 2.41)"
+  },
+  {
+   "t": 683.4,
+   "state": "IDENTIFY",
+   "note": ""
+  },
+  {
+   "t": 686.4,
+   "state": "IDENTIFY",
+   "note": "6 close looks, sample_container 100%, best: sample_container"
+  },
+  {
+   "t": 686.4,
+   "state": "ALIGN",
+   "note": ""
+  },
+  {
+   "t": 698.1,
+   "state": "PICK",
+   "note": "attempt 1: object at x=0.830 y=-0.008 z=-0.051 in base_link"
+  },
+  {
+   "t": 699.7,
+   "state": "PICK",
+   "note": "moving above the object"
+  },
+  {
+   "t": 707.7,
+   "state": "PICK",
+   "note": "descending"
+  },
+  {
+   "t": 714.5,
+   "state": "PICK",
+   "note": "contact at finger angle 0.285"
+  },
+  {
+   "t": 716.9,
+   "state": "STORE",
+   "note": "object held"
+  },
+  {
+   "t": 716.9,
+   "state": "STORE",
+   "note": "moving to the tray"
+  },
+  {
+   "t": 736.8,
+   "state": "RETURN",
+   "note": "with the sample"
+  },
+  {
+   "t": 851.8,
+   "state": "DONE",
+   "note": "852 s, 232 m, 0.09 m from home"
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "seed": 1,
+ "mission_said": "DONE 602 s, 210 m, 0.09 m from home",
+ "container_in_tray": true,
+ "container_in_base": [
+  -0.188,
+  -0.02,
+  0.248
+ ],
+ "home_error_true_m": 0.087,
+ "max_tilt_deg": 14.1,
+ "closest_gap_m": 0.13,
+ "closest_to": "plastic_bottle_6",
+ "loc_rms_m": 0.036,
+ "loc_max_m": 0.162,
+ "success": true
+}

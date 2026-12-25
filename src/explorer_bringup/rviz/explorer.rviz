@@ -1,0 +1,219 @@
+Panels:
+- Class: rviz_common/Displays
+  Name: Displays
+  Help Height: 0
+Visualization Manager:
+  Class: ''
+  Displays:
+  - Class: rviz_default_plugins/Grid
+    Name: Grid
+    Enabled: true
+    Value: true
+    Cell Size: 5
+    Plane Cell Count: 12
+    Color: 90; 90; 90
+    Alpha: 0.3
+  - Class: rviz_default_plugins/Map
+    Name: Site map
+    Enabled: true
+    Value: true
+    Topic:
+      Value: /map
+      Depth: 5
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+    Color Scheme: map
+    Alpha: 0.8
+    Draw Behind: true
+  - Class: rviz_default_plugins/Map
+    Name: Inspected area
+    Enabled: true
+    Value: true
+    Topic:
+      Value: /seen_map
+      Depth: 5
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+    Color Scheme: costmap
+    Alpha: 0.15
+    Draw Behind: true
+  - Class: rviz_default_plugins/Map
+    Name: Local costmap
+    Enabled: false
+    Value: false
+    Topic:
+      Value: /local_costmap/costmap
+      Depth: 5
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+    Color Scheme: costmap
+    Alpha: 0.4
+  - Class: rviz_default_plugins/RobotModel
+    Name: Robot
+    Enabled: true
+    Value: true
+    Description Topic:
+      Value: /robot_description
+      Depth: 5
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+    Description Source: Topic
+  - Class: rviz_default_plugins/PointCloud2
+    Name: Mid-360 LiDAR
+    Enabled: true
+    Value: true
+    Topic:
+      Value: /lidar/points
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Best Effort
+    Style: Points
+    Size (Pixels): 2
+    Color Transformer: AxisColor
+    Axis: Z
+    Autocompute Value Bounds:
+      Value: false
+      Min Value: -1
+      Max Value: 4
+    Position Transformer: XYZ
+  - Class: rviz_default_plugins/PointCloud2
+    Name: Obstacles (LiDAR)
+    Enabled: true
+    Value: true
+    Topic:
+      Value: /terrain/lidar_obstacles
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Best Effort
+    Style: Flat Squares
+    Size (m): 0.07
+    Color Transformer: FlatColor
+    Color: 255; 40; 40
+    Decay Time: 0
+    Position Transformer: XYZ
+  - Class: rviz_default_plugins/PointCloud2
+    Name: Obstacles (depth)
+    Enabled: true
+    Value: true
+    Topic:
+      Value: /terrain/depth_obstacles
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Best Effort
+    Style: Flat Squares
+    Size (m): 0.04
+    Color Transformer: FlatColor
+    Color: 255; 0; 255
+    Decay Time: 0
+    Position Transformer: XYZ
+  - Class: rviz_default_plugins/MarkerArray
+    Name: Recognised objects
+    Enabled: true
+    Value: true
+    Topic:
+      Value: /objects/markers
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+  - Class: rviz_default_plugins/Marker
+    Name: Mission state
+    Enabled: true
+    Value: true
+    Topic:
+      Value: /mission/status_marker
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+  - Class: rviz_default_plugins/Path
+    Name: Planned path
+    Enabled: true
+    Value: true
+    Topic:
+      Value: /plan
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+    Color: 0; 255; 80
+    Line Style: Billboards
+    Line Width: 0.08
+  - Class: rviz_default_plugins/Path
+    Name: Driven path
+    Enabled: true
+    Value: true
+    Topic:
+      Value: /mission/trail
+      Depth: 5
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+    Color: 0; 160; 255
+    Line Style: Billboards
+    Line Width: 0.05
+  - Class: rviz_default_plugins/Pose
+    Name: Goal
+    Enabled: true
+    Value: true
+    Topic:
+      Value: /mission/goal
+      Depth: 5
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+    Color: 255; 220; 0
+    Shape: Arrow
+    Shaft Length: 0.8
+    Head Length: 0.4
+  - Class: rviz_default_plugins/Image
+    Name: 'Camera: what is it?'
+    Enabled: true
+    Value: true
+    Topic:
+      Value: /objects/image
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+    Normalize Range: false
+  Enabled: true
+  Global Options:
+    Background Color: 35; 38; 45
+    Fixed Frame: map
+    Frame Rate: 20
+  Name: root
+  Tools:
+  - Class: rviz_default_plugins/MoveCamera
+  - Class: rviz_default_plugins/SetGoal
+    Topic:
+      Value: /goal_pose
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Name: Current View
+      Target Frame: base_link
+      Distance: 14
+      Pitch: 0.75
+      Yaw: 3.9
+      Focal Point:
+        X: 1
+        Y: 0
+        Z: 0
+      Value: Orbit (rviz)
+Window Geometry:
+  Width: 1500
+  Height: 950
+  Displays:
+    collapsed: false

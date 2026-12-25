@@ -1,0 +1,17 @@
+{
+ "seed": 9,
+ "mission_said": "DONE 326 s, 113 m, 0.11 m from home",
+ "container_in_tray": true,
+ "container_in_base": [
+  -0.187,
+  -0.022,
+  0.248
+ ],
+ "home_error_true_m": 0.114,
+ "max_tilt_deg": 2.2,
+ "closest_gap_m": 0.639,
+ "closest_to": "tree_16",
+ "loc_rms_m": 0.088,
+ "loc_max_m": 0.642,
+ "success": true
+}

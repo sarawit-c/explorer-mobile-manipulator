@@ -1,0 +1,9 @@
+clearpath_common 3ef850050f5b55a4b6672e94fee2fa372be74405 Tue Dec 8 13:05:31 2026 -0500
+ros2_kortex b2aa46b29ae8fadd5b293c57e3500925c61eb8e8 Fri Sep 18 16:13:06 2026 -0400
+ros2_robotiq_gripper 5cede13bf15d66c016931e9b1da559599c982f9e Tue Dec 8 09:20:48 2026 +0100
+
+Local patch: kortex_description gen3_macro.xacro (6dof) gained include_ros2_control:=true so the arm can share one ros2_control block.
+Local patch: collision meshes of the Gen3 arm, A300 motors and suspension replaced by convex hulls (tools/make_collision_hulls.py).
+Local patch: robotiq 2f_85 macro gained use_mimic:=true (Gazebo/DART has no mimic constraint) and finger joint effort 50 -> 10 N.m.
+Local patch: robotiq 2f_85 finger limits widened by 0.05 rad (DART servo fights a joint limit placed exactly at 0); right-side finger effort 30 N.m, it is the anvil side in simulation.
+Local patch: a300 outdoor wheel WheelSlip wheel_normal_force 113 -> 225 N (this robot weighs 91.6 kg in the URDF = 225 N per wheel; the vendor value made the wheels spin on 14 deg slopes).

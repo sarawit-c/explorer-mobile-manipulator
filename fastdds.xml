@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Shared memory sized for 3-4 MB camera images (the 512 kB default drops most of them); UDP stays for discovery. -->
+<profiles xmlns="http://www.eprosima.com/XMLSchemas/fastRTPS_Profiles">
+  <transport_descriptors>
+    <transport_descriptor><transport_id>shm</transport_id><type>SHM</type><segment_size>33554432</segment_size><maxMessageSize>8388608</maxMessageSize></transport_descriptor>
+    <transport_descriptor><transport_id>udp</transport_id><type>UDPv4</type></transport_descriptor>
+  </transport_descriptors>
+  <participant profile_name="explorer" is_default_profile="true">
+    <rtps><userTransports><transport_id>shm</transport_id><transport_id>udp</transport_id></userTransports><useBuiltinTransports>false</useBuiltinTransports></rtps>
+  </participant>
+</profiles>

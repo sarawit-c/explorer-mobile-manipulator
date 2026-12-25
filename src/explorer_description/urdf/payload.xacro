@@ -1,0 +1,61 @@
+<?xml version="1.0"?>
+<!-- Sample tray, sensor mast, LiDAR, camera, GNSS antennas and IMU. Mounts are proposed [P]. -->
+<robot xmlns:xacro="http://ros.org/wiki/xacro">
+  <xacro:macro name="box_link" params="name parent xyz rpy:='0 0 0' size mass material">
+    <xacro:property name="s" value="${[float(v) for v in size.split()]}"/>
+    <link name="${name}">
+      <visual><geometry><box size="${size}"/></geometry><material name="${material}"/></visual>
+      <collision><geometry><box size="${size}"/></geometry></collision>
+      <inertial><mass value="${mass}"/>
+        <inertia ixx="${mass/12*(s[1]**2+s[2]**2)}" iyy="${mass/12*(s[0]**2+s[2]**2)}" izz="${mass/12*(s[0]**2+s[1]**2)}" ixy="0" ixz="0" iyz="0"/></inertial>
+    </link>
+    <joint name="${name}_joint" type="fixed"><parent link="${parent}"/><child link="${name}"/><origin xyz="${xyz}" rpy="${rpy}"/></joint>
+  </xacro:macro>
+  <xacro:macro name="frame" params="name parent xyz:='0 0 0' rpy:='0 0 0'">
+    <link name="${name}"/>
+    <joint name="${name}_joint" type="fixed"><parent link="${parent}"/><child link="${name}"/><origin xyz="${xyz}" rpy="${rpy}"/></joint>
+  </xacro:macro>
+
+  <!-- sample tray behind the arm: 0.30 x 0.34 m inside, 0.12 m walls -->
+  <xacro:property name="tw" value="0.006"/>
+  <link name="tray_link">
+    <xacro:macro name="tray_part" params="xyz size">
+      <visual><origin xyz="${xyz}"/><geometry><box size="${size}"/></geometry><material name="exp_alu"/></visual>
+      <collision><origin xyz="${xyz}"/><geometry><box size="${size}"/></geometry></collision>
+    </xacro:macro>
+    <xacro:tray_part xyz="0 0 0.003" size="0.30 0.34 ${tw}"/>
+    <xacro:tray_part xyz="0.15 0 0.06" size="${tw} 0.34 0.12"/>
+    <xacro:tray_part xyz="-0.15 0 0.06" size="${tw} 0.34 0.12"/>
+    <xacro:tray_part xyz="0 0.17 0.06" size="0.30 ${tw} 0.12"/>
+    <xacro:tray_part xyz="0 -0.17 0.06" size="0.30 ${tw} 0.12"/>
+    <inertial><origin xyz="0 0 0.05"/><mass value="1.5"/><inertia ixx="0.016" iyy="0.013" izz="0.026" ixy="0" ixz="0" iyz="0"/></inertial>
+  </link>
+  <joint name="tray_joint" type="fixed"><parent link="top_plate_default_mount"/><child link="tray_link"/><origin xyz="-0.18 0 0"/></joint>
+
+  <!-- mast, front left: clear of the arm, which swings to the tray over the right side -->
+  <xacro:box_link name="mast_link" parent="top_plate_default_mount" xyz="0.31 0.185 0.21" size="0.03 0.03 0.42" mass="0.8" material="exp_alu"/>
+  <!-- Gemini 345Lg -->
+  <xacro:box_link name="camera_link" parent="mast_link" xyz="0.035 0 0.17" rpy="0 ${radians(float('$(arg camera_pitch_deg)'))} 0" size="0.035 0.13 0.035" mass="0.3" material="exp_black"/>
+  <xacro:frame name="camera_sensor_frame" parent="camera_link" xyz="0.02 0 0"/>
+  <xacro:frame name="camera_optical_frame" parent="camera_sensor_frame" rpy="${-pi/2} 0 ${-pi/2}"/>
+  <!-- Livox Mid-360: 65 x 65 x 60 mm, 265 g -->
+  <xacro:box_link name="lidar_base_link" parent="mast_link" xyz="0 0 0.24" rpy="0 ${radians(float('$(arg lidar_pitch_deg)'))} 0" size="0.065 0.065 0.03" mass="0.265" material="exp_black"/>
+  <link name="lidar_link">
+    <visual><geometry><cylinder radius="0.028" length="0.03"/></geometry><material name="exp_black"/></visual>
+  </link>
+  <joint name="lidar_joint" type="fixed"><parent link="lidar_base_link"/><child link="lidar_link"/><origin xyz="0 0 0.031"/></joint>
+
+  <!-- dual ZED-F9P antennas: 0.60 m lateral baseline on outriggers behind the tray -->
+  <xacro:box_link name="gnss_bar_link" parent="top_plate_default_mount" xyz="-0.36 0 0.02" size="0.02 0.62 0.02" mass="0.4" material="exp_alu"/>
+  <xacro:macro name="antenna" params="name y">
+    <xacro:box_link name="${name}_post" parent="gnss_bar_link" xyz="0 ${y} 0.11" size="0.015 0.015 0.20" mass="0.1" material="exp_alu"/>
+    <link name="${name}_link">
+      <visual><geometry><cylinder radius="0.04" length="0.02"/></geometry><material name="exp_white"/></visual>
+      <inertial><mass value="0.1"/><inertia ixx="0.0001" iyy="0.0001" izz="0.0001" ixy="0" ixz="0" iyz="0"/></inertial>
+    </link>
+    <joint name="${name}_joint" type="fixed"><parent link="${name}_post"/><child link="${name}_link"/><origin xyz="0 0 0.11"/></joint>
+  </xacro:macro>
+  <xacro:antenna name="gnss" y="0.30"/>
+  <xacro:antenna name="gnss_aux" y="-0.30"/>
+  <xacro:frame name="imu_link" parent="chassis_link" xyz="0 0 0.10"/>
+</robot>

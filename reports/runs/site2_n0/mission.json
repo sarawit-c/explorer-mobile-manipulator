@@ -1,0 +1,141 @@
+{
+ "success": true,
+ "home": [
+  -20.003230816077707,
+  -17.995701716588858
+ ],
+ "found_at_s": 279.7,
+ "collected": true,
+ "pick_attempts": 1,
+ "collected_at_s": 339.5,
+ "home_error_estimated": 0.123,
+ "distance_m": 156.4,
+ "duration_s": 411.3,
+ "log": [
+  {
+   "t": 0.0,
+   "state": "START",
+   "note": "home = (-20.00, -18.00)"
+  },
+  {
+   "t": 2.2,
+   "state": "EXPLORE",
+   "note": "view (-12.0, -18.2), 40 m2 new"
+  },
+  {
+   "t": 25.8,
+   "state": "EXPLORE",
+   "note": "view (-0.8, -18.6), 44 m2 new"
+  },
+  {
+   "t": 52.2,
+   "state": "EXPLORE",
+   "note": "view (-3.2, -6.2), 50 m2 new"
+  },
+  {
+   "t": 89.7,
+   "state": "EXPLORE",
+   "note": "view (-12.0, 1.8), 48 m2 new"
+  },
+  {
+   "t": 115.1,
+   "state": "EXPLORE",
+   "note": "view (-4.8, 8.6), 37 m2 new"
+  },
+  {
+   "t": 140.5,
+   "state": "EXPLORE",
+   "note": "view (1.6, 17.0), 40 m2 new"
+  },
+  {
+   "t": 164.9,
+   "state": "EXPLORE",
+   "note": "view (11.6, 17.4), 41 m2 new"
+  },
+  {
+   "t": 193.6,
+   "state": "EXPLORE",
+   "note": "view (18.0, 11.4), 32 m2 new"
+  },
+  {
+   "t": 215.8,
+   "state": "EXPLORE",
+   "note": "view (12.0, -0.2), 53 m2 new"
+  },
+  {
+   "t": 246.0,
+   "state": "EXPLORE",
+   "note": "view (4.4, -6.2), 38 m2 new"
+  },
+  {
+   "t": 267.8,
+   "state": "EXPLORE",
+   "note": "view (13.2, -13.4), 46 m2 new"
+  },
+  {
+   "t": 279.7,
+   "state": "FOUND",
+   "note": "sample_container at (12.67, -14.27)"
+  },
+  {
+   "t": 279.8,
+   "state": "APPROACH",
+   "note": "object at (12.67, -14.27)"
+  },
+  {
+   "t": 287.6,
+   "state": "IDENTIFY",
+   "note": ""
+  },
+  {
+   "t": 290.6,
+   "state": "IDENTIFY",
+   "note": "6 close looks, sample_container 100%, best: sample_container"
+  },
+  {
+   "t": 290.6,
+   "state": "ALIGN",
+   "note": ""
+  },
+  {
+   "t": 300.8,
+   "state": "PICK",
+   "note": "attempt 1: object at x=0.831 y=0.014 z=-0.046 in base_link"
+  },
+  {
+   "t": 302.4,
+   "state": "PICK",
+   "note": "moving above the object"
+  },
+  {
+   "t": 310.3,
+   "state": "PICK",
+   "note": "descending"
+  },
+  {
+   "t": 317.1,
+   "state": "PICK",
+   "note": "contact at finger angle 0.306"
+  },
+  {
+   "t": 319.5,
+   "state": "STORE",
+   "note": "object held"
+  },
+  {
+   "t": 319.5,
+   "state": "STORE",
+   "note": "moving to the tray"
+  },
+  {
+   "t": 339.5,
+   "state": "RETURN",
+   "note": "with the sample"
+  },
+  {
+   "t": 411.3,
+   "state": "DONE",
+   "note": "411 s, 156 m, 0.12 m from home"
+  }
+ ]
+}

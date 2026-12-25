@@ -1,0 +1,52 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://ros.org/wiki/xacro" name="explorer">
+  <xacro:arg name="is_sim" default="true"/>
+  <xacro:arg name="use_mock_hardware" default="false"/>
+  <xacro:arg name="lidar_pitch_deg" default="15"/>
+  <xacro:arg name="camera_pitch_deg" default="38"/>
+  <!-- the A300 macro must not add its own ros2_control block: ours covers wheels, arm and gripper -->
+  <xacro:arg name="use_platform_controllers" default="false"/>
+
+  <xacro:arg name="gazebo_controllers" default=""/>
+
+  <material name="clearpath_dark_grey"><color rgba="0.2 0.2 0.2 1"/></material>
+  <material name="clearpath_yellow"><color rgba="0.8 0.8 0.0 1"/></material>
+  <material name="exp_alu"><color rgba="0.75 0.76 0.78 1"/></material>
+  <material name="exp_black"><color rgba="0.08 0.08 0.09 1"/></material>
+  <material name="exp_white"><color rgba="0.92 0.92 0.92 1"/></material>
+
+  <!-- ===== base: Clearpath Husky A300 ===== -->
+  <xacro:include filename="$(find clearpath_platform_description)/urdf/a300/a300.urdf.xacro"/>
+  <xacro:include filename="$(find clearpath_platform_description)/urdf/a300/attachments/bumper.urdf.xacro"/>
+  <xacro:include filename="$(find clearpath_platform_description)/urdf/a300/attachments/top_plate.urdf.xacro"/>
+  <xacro:a300/>
+  <xacro:bumper name="front_bumper" parent_link="front_bumper_mount"><origin/></xacro:bumper>
+  <xacro:bumper name="rear_bumper" parent_link="rear_bumper_mount"><origin/></xacro:bumper>
+  <xacro:top_plate name="top_plate" model="default" parent_link="default_mount"><origin/></xacro:top_plate>
+
+  <!-- ===== arm: Kinova Gen3 6DoF ===== -->
+  <xacro:include filename="$(find kortex_description)/arms/gen3/6dof/urdf/gen3_macro.xacro"/>
+  <xacro:load_arm parent="top_plate_default_mount" dof="6" vision="false" robot_ip="" prefix="arm_"
+      gripper="" gripper_joint_name="" include_ros2_control="false">
+    <origin xyz="0.20 0 0" rpy="0 0 0"/>
+  </xacro:load_arm>
+
+  <xacro:property name="is_sim" value="$(arg is_sim)"/>
+  <!-- ===== gripper: Robotiq 2F-85 ===== -->
+  <xacro:include filename="$(find robotiq_description)/urdf/robotiq_2f_85_macro.urdf.xacro"/>
+  <xacro:robotiq_gripper name="gripper" prefix="gripper_" parent="arm_end_effector_link" use_mimic="${not is_sim}" include_ros2_control="false">
+    <origin xyz="0 0 0" rpy="0 0 ${pi/2}"/>
+  </xacro:robotiq_gripper>
+  <!-- tool centre point between the finger pads -->
+  <link name="tcp_link"/>
+  <joint name="tcp_joint" type="fixed">
+    <parent link="gripper_robotiq_85_base_link"/><child link="tcp_link"/>
+    <origin xyz="0 0 0.135" rpy="0 0 0"/>
+  </joint>
+
+  <xacro:include filename="$(find explorer_description)/urdf/payload.xacro"/>
+  <xacro:include filename="$(find explorer_description)/urdf/control.xacro"/>
+  <xacro:if value="$(arg is_sim)">
+    <xacro:include filename="$(find explorer_description)/urdf/gazebo.xacro"/>
+  </xacro:if>
+</robot>

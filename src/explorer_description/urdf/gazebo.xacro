@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+<!-- Simulation only: sensors, contact values and gz plugins. -->
+<robot xmlns:xacro="http://ros.org/wiki/xacro">
+  <gazebo>
+    <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+      <parameters>$(find explorer_description)/config/controllers.yaml</parameters>
+      <ros><remapping>/platform_velocity_controller/odom:=/wheel/odom</remapping></ros>
+    </plugin>
+    <!-- ground truth is for scoring and the GNSS noise model only -->
+    <plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher">
+      <odom_frame>world</odom_frame><robot_base_frame>base_link</robot_base_frame>
+      <odom_topic>/ground_truth/odom</odom_topic><odom_publish_frequency>20</odom_publish_frequency><dimensions>3</dimensions>
+    </plugin>
+  </gazebo>
+  <gazebo reference="lidar_link">
+    <sensor name="mid360" type="gpu_lidar">
+      <topic>/lidar</topic><gz_frame_id>lidar_link</gz_frame_id><update_rate>10</update_rate>
+      <lidar>
+        <!-- 360 x 54 beams: about the 20k points a Mid-360 returns per 10 Hz frame, on a regular grid -->
+        <scan><horizontal><samples>360</samples><min_angle>-3.14159</min_angle><max_angle>3.12414</max_angle></horizontal>
+          <vertical><samples>54</samples><min_angle>${radians(-7)}</min_angle><max_angle>${radians(52)}</max_angle></vertical></scan>
+        <range><min>0.1</min><max>40</max></range>
+        <noise><type>gaussian</type><mean>0</mean><stddev>0.02</stddev></noise>
+      </lidar>
+    </sensor>
+  </gazebo>
+  <gazebo reference="camera_sensor_frame">
+    <sensor name="gemini" type="rgbd_camera">
+      <topic>/camera</topic><gz_frame_id>camera_optical_frame</gz_frame_id><update_rate>6</update_rate>
+      <camera><horizontal_fov>${radians(90)}</horizontal_fov>
+        <image><width>1280</width><height>800</height><format>R8G8B8</format></image>
+        <clip><near>0.1</near><far>60</far></clip>
+        <depth_camera><clip><near>0.25</near><far>10</far></clip></depth_camera>
+        <noise><type>gaussian</type><mean>0</mean><stddev>0.006</stddev></noise></camera>
+    </sensor>
+  </gazebo>
+  <gazebo reference="imu_link">
+    <sensor name="imu" type="imu"><topic>/imu/ideal</topic><gz_frame_id>imu_link</gz_frame_id><update_rate>50</update_rate>
+      <imu>
+        <angular_velocity><x><noise type="gaussian"><stddev>0.002</stddev></noise></x><y><noise type="gaussian"><stddev>0.002</stddev></noise></y><z><noise type="gaussian"><stddev>0.002</stddev></noise></z></angular_velocity>
+        <linear_acceleration><x><noise type="gaussian"><stddev>0.02</stddev></noise></x><y><noise type="gaussian"><stddev>0.02</stddev></noise></y><z><noise type="gaussian"><stddev>0.02</stddev></noise></z></linear_acceleration>
+      </imu></sensor>
+  </gazebo>
+  <gazebo reference="gnss_link">
+    <sensor name="gnss" type="navsat"><topic>/gnss/ideal</topic><gz_frame_id>gnss_link</gz_frame_id><update_rate>5</update_rate></sensor>
+  </gazebo>
+  <!-- rubber fingertips -->
+  <xacro:macro name="pad" params="l"><gazebo reference="gripper_robotiq_85_${l}_finger_tip_link"><mu1>1.5</mu1><mu2>1.5</mu2></gazebo></xacro:macro>
+  <xacro:pad l="left"/><xacro:pad l="right"/>
+</robot>

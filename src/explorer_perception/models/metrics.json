@@ -1,0 +1,59 @@
+{
+ "classes": [
+  "sample_container",
+  "plastic_bottle",
+  "soda_can",
+  "traffic_cone",
+  "wooden_crate",
+  "rock",
+  "tree"
+ ],
+ "val_site": 105,
+ "train_images": 1700,
+ "val_images": 200,
+ "synthetic_only": true,
+ "per_class": {
+  "sample_container": {
+   "ap50": 0.779,
+   "precision_at_0_7": 0.867,
+   "recall_at_0_7": 0.723,
+   "n": 235
+  },
+  "plastic_bottle": {
+   "ap50": 0.808,
+   "precision_at_0_7": 0.855,
+   "recall_at_0_7": 0.742,
+   "n": 198
+  },
+  "soda_can": {
+   "ap50": 0.769,
+   "precision_at_0_7": 0.83,
+   "recall_at_0_7": 0.688,
+   "n": 199
+  },
+  "traffic_cone": {
+   "ap50": 0.726,
+   "precision_at_0_7": 0.903,
+   "recall_at_0_7": 0.611,
+   "n": 319
+  },
+  "wooden_crate": {
+   "ap50": 0.652,
+   "precision_at_0_7": 0.876,
+   "recall_at_0_7": 0.555,
+   "n": 317
+  },
+  "rock": {
+   "ap50": 0.805,
+   "precision_at_0_7": 0.888,
+   "recall_at_0_7": 0.712,
+   "n": 913
+  },
+  "tree": {
+   "ap50": 0.91,
+   "precision_at_0_7": 0.946,
+   "recall_at_0_7": 0.858,
+   "n": 636
+  }
+ }
+}

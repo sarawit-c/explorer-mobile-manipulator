@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.8)
+project(explorer_navigation)
+find_package(ament_cmake REQUIRED)
+install(DIRECTORY config launch behavior_trees DESTINATION share/${PROJECT_NAME})
+install(PROGRAMS scripts/terrain_segmentation.py scripts/site_mapper.py DESTINATION lib/${PROJECT_NAME})
+ament_package()

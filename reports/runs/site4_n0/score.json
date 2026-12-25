@@ -1,0 +1,17 @@
+{
+ "seed": 4,
+ "mission_said": "DONE 404 s, 149 m, 0.09 m from home",
+ "container_in_tray": true,
+ "container_in_base": [
+  -0.188,
+  -0.022,
+  0.248
+ ],
+ "home_error_true_m": 0.055,
+ "max_tilt_deg": 7.3,
+ "closest_gap_m": 0.212,
+ "closest_to": "soda_can_1",
+ "loc_rms_m": 0.037,
+ "loc_max_m": 0.279,
+ "success": true
+}

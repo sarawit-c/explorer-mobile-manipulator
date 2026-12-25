@@ -1,0 +1,11 @@
+# Python environment and colcon output: rebuild them (see README)
+.venv/
+build/
+install/
+log/
+__pycache__/
+*.pyc
+# generated training images and checkpoints: recreate with explorer_perception/training/
+data/
+# raw run logs; mission.json and score.json are kept
+reports/runs/**/*.log
